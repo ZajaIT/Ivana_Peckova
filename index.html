@@ -633,7 +633,7 @@
 }
 
 .about-layout {
-  max-width: 1100px;
+  max-width: 950px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 250px 1fr;
@@ -647,14 +647,13 @@
   height: 320px;
   object-fit: cover;
   object-position: center 30%;
-  box-shadow: 0 10px 30px rgba(86, 15, 40, 0.09);
   filter: brightness(0.93) saturate(0.90);
 }
 
 .about-content {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .about-text {
@@ -668,60 +667,20 @@
   margin-top: 18px;
 }
 
-/* Růžový citát */
-
 .about-quote {
-  position: relative;
-  width: 90%;
-  margin: 0 auto;
-  padding: 32px 35px;
-  background: transparent;
-  text-align: center;
-  isolation: isolate;
-}
-
-
-
-.about-quote::before {
-  content: "";
-  position: absolute;
-  inset: -5px 5px;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(ellipse 65% 85% at 25% 50%,
-      rgba(248, 220, 227, 1) 0%,
-      rgba(248, 220, 227, 0.85) 65%,
-      transparent 100%),
-    radial-gradient(ellipse 65% 85% at 75% 50%,
-      rgba(248, 220, 227, 1) 0%,
-      rgba(248, 220, 227, 0.85) 65%,
-      transparent 100%);
-
-  filter: blur(7px);
-}
-
-
-
-.about-quote-mark {
-  position: absolute;
-  top: -8px;
-  left: 24px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 75px;
-  line-height: 1;
-  color: #8f3654;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
 }
 
 .about-quote p {
-  position: relative;
-  z-index: 1;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
-  line-height: 1.45;
-  font-weight: 500;
-  color: #560f28;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #a75b70;
 }
 
 
@@ -2105,7 +2064,6 @@
       </div>
 
       <div class="about-quote">
-        <span class="about-quote-mark">”</span>
         <p>
           Miluji svoji práci. Vše dělám s láskou
           a pečlivostí. Moje největší radost
