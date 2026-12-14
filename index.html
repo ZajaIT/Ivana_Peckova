@@ -199,35 +199,19 @@
 }
 
     .hero h1 {
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(43px, 3.5vw, 60px);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: -1px;
 }
 
-    .signature-wrap {
-  position: relative;
-  width: min(530px, 92%);
-  margin-top: -2px;
-}
-
-.hero-signature {
+.hero h1 span {
   display: block;
-  width: 100%;
-  height: auto;
-}
-
-.signature-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    transparent 65%,
-    rgba(250, 225, 232, 0.18) 85%,
-    rgba(250, 225, 232, 0.30) 100%
-  );
+  font-size: 1.15em;
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 20px;
 }
 
     .hero-subtitle {
@@ -878,10 +862,6 @@
         font-size: 43px;
       }
 
-      .hero-signature {
-        width: 90%;
-      }
-
       .hero-subtitle {
         font-size: 23px;
         padding: 0 15px;
@@ -992,11 +972,6 @@
 
       .hero h1 {
         font-size: clamp(39px, 10vw, 52px);
-      }
-
-      .hero-signature {
-        width: min(370px, 95%);
-        margin-top: 0;
       }
 
       .hero-subtitle {
@@ -1165,15 +1140,6 @@
 
   .hero h1 {
     font-size: clamp(35px, 9vw, 46px);
-  }
-
-  .signature-wrap {
-    width: min(370px, 95%);
-    margin-top: 0;
-  }
-
-  .hero-signature {
-    width: 100%;
   }
 
   .hero-subtitle {
@@ -1735,16 +1701,10 @@
 
       <div class="hero-content">
 
-        <h1>Nehtové studio</h1>
-
-       <div class="signature-wrap">
-  <img
-    src="podpis.webp"
-    alt="Ivana Pěčková"
-    class="hero-signature"
-    fetchpriority="high"
-  >
-</div>
+       <h1>
+  Nehtové studio
+  <span>Ivana Pěčková</span>
+</h1>
 
         <p class="hero-subtitle">
           Luxusní péče o Vaše ruce a nehty
@@ -2249,7 +2209,6 @@ menuToggle.addEventListener("click", () => {
 
 const revealSelectors = [
   ".hero h1",
-  ".signature-wrap",
   ".hero-subtitle",
   ".benefit-card",
   ".services-title",
