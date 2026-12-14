@@ -1956,10 +1956,10 @@ transition-delay: 0s, 0s, 0.3s, 0.3s;
   }
 
   .hero h1 span {
-    font-size: 1.12em;
-    margin-top: 5px;
-    margin-bottom: 15px;
-  }
+  font-size: clamp(32px, 10.5vw, 48px);
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
 
   .hero-subtitle {
     max-width: 340px;
@@ -2251,7 +2251,7 @@ transition-delay: 0s, 0s, 0.3s, 0.3s;
   }
 
   .about-photo img {
-    width: min(100%, 240px);
+    width: min(100%, 190px);
     height: auto;
     aspect-ratio: 225 / 288;
     object-fit: cover;
@@ -2506,6 +2506,43 @@ transition-delay: 0s, 0s, 0.3s, 0.3s;
   .gallery-social-btn {
     font-size: 9px;
     gap: 6px;
+  }
+
+  .footer-signature-text {
+    font-size: 26px !important;
+  }
+
+}
+
+    /* =========================
+   MOBIL – DOLADĚNÍ FOOTERU
+========================= */
+
+@media (max-width: 767px) {
+
+  .footer-column {
+    text-align: center;
+  }
+
+  .footer-column p {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column:not(.footer-signature) > p,
+  .footer-social {
+    width: 100%;
+    padding: 0;
+  }
+
+  .footer-social {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-social a {
+    justify-content: center;
   }
 
   .footer-signature-text {
