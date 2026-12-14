@@ -555,6 +555,16 @@
   object-fit: cover;
   object-position: center bottom;
 }
+
+    .gallery-social-caption {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #555555;
+  text-align: center;
+  margin-bottom: -15px;
+}
     
 .gallery-social {
   display: flex;
@@ -569,37 +579,46 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 12px;
+  min-height: 50px;
+  padding: 15px 25px;
   font-family: 'Montserrat', Arial, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
+  letter-spacing: 1.2px;
   line-height: 1.4;
+  text-transform: uppercase;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #171717;
+  transition: background 0.3s ease, color 0.3s ease;
   width: 220px;
 }
 
-.gallery-social-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(86, 15, 40, 0.12);
-}
-
 .gallery-social-btn svg {
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   fill: currentColor;
 }
 
 .gallery-social-btn.facebook {
-  background: #96556b;
-  color: white;
+  background: #171717;
+  color: #ffffff;
+}
+
+.gallery-social-btn.facebook:hover {
+  background: transparent;
+  color: #171717;
 }
 
 .gallery-social-btn.instagram {
-  background: #f7dfe5;
-  color: #560f28;
+  background: transparent;
+  color: #171717;
+}
+
+.gallery-social-btn.instagram:hover {
+  background: #171717;
+  color: #ffffff;
 }
 
 
@@ -2013,13 +2032,17 @@
   <img src="galerien6.webp" alt="Ukázka manikúry 6" loading="lazy">
 </div>
 
-    <div class="gallery-social">
+   <p class="gallery-social-caption">
+  Více ukázek mé práce na sociálních sítích
+</p>
+
+<div class="gallery-social">
 
       <a href="https://www.facebook.com/www.studioivana.cz/"
          target="_blank"
          rel="noopener noreferrer"
          class="gallery-social-btn facebook">
-        Více ukázek<br>na Facebooku
+        Facebook
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.62.77-1.62 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
         </svg>
@@ -2030,7 +2053,7 @@
    target="_blank"
    rel="noopener noreferrer"
    class="gallery-social-btn instagram">
-  a Instagramu
+  Instagram
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="5"
           fill="none" stroke="currentColor" stroke-width="2"/>
