@@ -788,7 +788,8 @@
   color: #a75b70;
 }
 
-.studio-map-btn {
+.studio-map-btn,
+.studio-map-btn.reveal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -803,7 +804,12 @@
   letter-spacing: 1.2px;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+  background 0.3s ease,
+  color 0.3s ease,
+  opacity 0.75s ease 0.3s,
+  translate 0.75s ease 0.3s;
+transition-delay: 0s, 0s, 0.3s, 0.3s;
   margin-top: -15px;
 }
 
