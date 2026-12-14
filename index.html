@@ -282,42 +282,36 @@
   background: #fceff2;
 }
 
-/* Nadpis sekce */
-
 .services-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  margin-bottom: 30px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 38px;
+  gap: 15px;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--wine);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a75b70;
+  margin-bottom: 40px;
 }
 
-
-.services-title::before,
-.services-title::after {
+.section-subtitle::before,
+.section-subtitle::after {
   content: "";
-  width: 95px;
-  height: 2px;
-}
-
-.services-title::before {
-  background: linear-gradient(
-    to right,
-    transparent,
-    #a75b70
-  );
-}
-
-.services-title::after {
-  background: linear-gradient(
-    to right,
-    #a75b70,
-    transparent
-  );
+  width: 42px;
+  height: 1px;
+  background: currentColor;
 }
 
 
@@ -1762,9 +1756,8 @@
 
 <section class="services" id="sluzby">
 
-  <h2 class="services-title">
-    <span>Moje služby</span>
-  </h2>
+  <h2 class="services-title">Moje služby</h2>
+<p class="section-subtitle">Péče o ruce a nehty</p>
 
   <div class="services-list">
 
@@ -1870,9 +1863,8 @@
 
 <section class="gallery" id="galerie">
 
-  <h2 class="services-title">
-    <span>Galerie</span>
-  </h2>
+  <h2 class="services-title">Galerie</h2>
+<p class="section-subtitle">Ukázky mé práce</p>
 
   <div class="gallery-layout">
 
@@ -1924,9 +1916,8 @@
 
 <section class="about" id="omne">
 
-  <h2 class="services-title">
-    <span>O mně</span>
-  </h2>
+  <h2 class="services-title">O mně</h2>
+<p class="section-subtitle">Vášeň pro krásné nehty</p>
 
   <div class="about-layout">
 
@@ -1975,9 +1966,8 @@
 
 <section class="studio" id="studio">
 
-  <h2 class="services-title">
-    <span>Moje studio</span>
-  </h2>
+ <h2 class="services-title">Moje studio</h2>
+<p class="section-subtitle">Místo pro váš odpočinek</p>
 
   <div class="studio-layout">
 
