@@ -200,12 +200,35 @@
   text-align: center;
 }
 
-    .hero h1 {
+    .hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a75b70;
+  margin-bottom: 25px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+ .hero h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(43px, 3.5vw, 60px);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -1px;
+  text-transform: uppercase;
   color: #000000;
 }
 
@@ -1779,18 +1802,20 @@
 
     <section class="hero" id="domu">
 
-      <div class="hero-content">
+     <div class="hero-content">
 
-       <h1>
-  Nehtové studio
-  <span>Ivana Pěčková</span>
-</h1>
+  <p class="hero-eyebrow">Profesionální manikúra a design</p>
 
-        <p class="hero-subtitle">
-          Luxusní péče o Vaše ruce a nehty
-        </p>
+  <h1>
+    Nehtové studio
+    <span>Ivana Pěčková</span>
+  </h1>
 
-      </div>
+  <p class="hero-subtitle">
+    Precizní péče o vaše ruce a nehty v Přerově.
+  </p>
+
+</div>
 
     </section>
 
@@ -2048,7 +2073,7 @@
 
         <p>
           Pracuji výhradně s prvotřídními, certifikovanými
-          a zdravotně nezávadnými materiály světových značek.
+          a zdravotně nezávadnými materiály světových značek. Při výběru vhodné úpravy nehtů zohledňuji jejich aktuální stav i vaše přání.
         </p>
       </div>
 
