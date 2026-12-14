@@ -320,78 +320,178 @@
 /* Seznam služeb */
 
 .services-list {
-  width: 75%;
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
+}
+
+/* Řady služeb */
+
+.services-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
 /* Jednotlivé karty */
 
 .service-card {
+  position: relative;
+  min-height: 340px;
+  padding: 30px 25px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 22px;
-  min-height: 115px;
-  padding: 14px 20px;
-  background: #ffffff;
+  text-align: center;
+  background-image:
+    linear-gradient(
+      rgba(255, 250, 251, 0.78),
+      rgba(255, 250, 251, 0.88)
+    ),
+    var(--service-bg);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(86, 15, 40, 0.12);
   box-shadow: 0 6px 22px rgba(86, 15, 40, 0.06);
 }
 
-/* Prostor pro budoucí obrázek */
-
-.service-image {
-  width: 110px;
-  height: 95px;
-  flex-shrink: 0;
-  background: #f9e8ec;
-}
-
-
-.service-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-.service-image img[src="manikura1.webp"] {
-  object-position: center top;
-}
-
-.service-image img[src="modelaz1.webp"] {
-  object-position: center 70%;
-}
-
-
-/* Textová část */
-
-.service-content {
-  flex: 1;
-}
-
-.service-content h3 {
+.service-card h3 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 400;
   color: var(--wine);
-  margin-bottom: 5px;
+  margin-bottom: 18px;
 }
 
-.service-content p {
+.service-card p {
   font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #51323b;
+  margin-bottom: 25px;
+}
+
+/* Cena a délka služby */
+
+.service-price {
+  margin-top: auto;
+  font-size: 23px;
+  font-weight: 600;
+  min-height: 29px;
+  color: var(--wine);
+}
+
+.service-duration {
+  font-size: 13px;
+  color: #51323b;
+  margin-top: 6px;
+  min-height: 20px;
+}
+
+/* Tlačítko více o službě */
+
+.service-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 5px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(86, 15, 40, 0.22);
+  color: var(--wine);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.service-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.service-toggle[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+
+.service-card.is-active {
+  border-color: #96556b;
+}
+
+/* Rozbalovací panel */
+
+.service-detail {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid rgba(86, 15, 40, 0.15);
+  padding: 35px 45px;
+  text-align: center;
+  animation: serviceDetailIn 0.35s ease;
+}
+
+.service-detail[hidden] {
+  display: none;
+}
+
+.service-detail h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
   font-weight: 400;
+  color: var(--wine);
+  margin-bottom: 18px;
+}
+
+.service-detail p {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
   color: #51323b;
 }
 
-.service-content p + p {
-  margin-top: 6px;
+.service-close {
+  margin-top: 25px;
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #96556b;
+  color: var(--wine);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
+.service-close:hover {
+  background: #96556b;
+  color: #ffffff;
+}
+
+@keyframes serviceDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-detail {
+    animation: none;
+  }
+}
 
 /* =========================
    GALERIE – PC
@@ -1761,100 +1861,121 @@
 <section class="services" id="sluzby">
 
   <h2 class="services-title">Moje služby</h2>
-<p class="section-subtitle">Péče o ruce a nehty</p>
+  <p class="section-subtitle">Péče o ruce a nehty</p>
 
   <div class="services-list">
 
-    <article class="service-card">
-      
-<div class="service-image">
-  <img src="manikura1.webp" alt="Klasická manikúra – péče o přírodní nehty" loading="lazy">
-</div>
+    <!-- PRVNÍ ŘADA -->
 
-      <div class="service-content">
+    <div class="services-row">
+
+      <article class="service-card" style="--service-bg: url('manikura1.webp');">
         <h3>Klasická manikúra</h3>
+        <p>Komplexní péče o přírodní nehty a pokožku rukou.</p>
+        <div class="service-price">od 600 Kč</div>
+        <div class="service-duration">60 minut</div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-manikura">
+          Více o službě
+        </button>
+      </article>
 
-<p>
-  Dezinfekce, analýza nehtů a pokožky, odstranění kutikuly, úprava tvaru nehtů, výživa nehtů, aplikace krému. Délka trvání 1 h / od 600 Kč.
-</p>
-      </div>
-    </article>
-
-    <article class="service-card">
-      <div class="service-image">
-  <img src="wellnessko.webp" alt="Wellness péče o ruce" loading="lazy">
-</div>
-      <div class="service-content">
+      <article class="service-card" style="--service-bg: url('wellnessko.webp');">
         <h3>SPA rituál rukou</h3>
+        <p>Olejový peeling, hřejivý parafínový zábal a uvolňující masáž rukou.</p>
+        <div class="service-price">590 Kč</div>
+        <div class="service-duration">35 minut</div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-spa">
+          Více o službě
+        </button>
+      </article>
 
-<p>
-  Olejový peeling, hřejivý parafínový zábal, uvolňující masáž rukou. Vhodný samostatně, ale i jako doplňková služba k manikúře / gellaku / modeláži nehtů. Délka 35 minut / 590 Kč.
-</p>
-
-      </div>
-    </article>
-
-    <article class="service-card">
-      <div class="service-image">
-  <img src="modelaz1.webp" alt="Modeláž nehtů UV gelem" loading="lazy">
-</div>
-      <div class="service-content">
+      <article class="service-card" style="--service-bg: url('modelaz1.webp');">
         <h3>Modeláž nehtů</h3>
+        <p>Pevná a odolná aplikace na přírodní nehty s lehkým prodloužením.</p>
+        <div class="service-price">od 1 200 Kč</div>
+        <div class="service-duration">Doplnění od 900 Kč</div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-modelaz">
+          Více o službě
+        </button>
+      </article>
 
-<p>
-  Pevná a odolná aplikace na přírodní nehty s lehkým prodloužením. Doporučuji na nehty slabé a lámavé. Na pravidelné doplnění se chodí cca po 3–4 týdnech. Cena od 1 200 Kč podle délky trvání a náročnosti (zahrnuje manikúru a výživu). Doplnění gelových nehtů od 900 Kč dle délky nehtů a náročnosti.
-</p>
+      <!-- DETAILY PRVNÍ ŘADY -->
+
+      <div class="service-detail" id="detail-manikura" hidden>
+        <h3>Klasická manikúra</h3>
+        <p>Dezinfekce, analýza nehtů a pokožky, odstranění kutikuly, úprava tvaru nehtů, výživa nehtů, aplikace krému. Délka trvání 1 h / od 600 Kč.</p>
+        <button class="service-close" type="button">Zavřít ×</button>
       </div>
-    </article>
 
-    <article class="service-card">
-      <div class="service-image">
-  <img src="shine.webp" alt="P-Shine manikúra – přírodní péče o nehty" loading="lazy">
-</div>
-      <div class="service-content">
+      <div class="service-detail" id="detail-spa" hidden>
+        <h3>SPA rituál rukou</h3>
+        <p>Olejový peeling, hřejivý parafínový zábal, uvolňující masáž rukou. Vhodný samostatně, ale i jako doplňková služba k manikúře / gellaku / modeláži nehtů. Délka 35 minut / 590 Kč.</p>
+        <button class="service-close" type="button">Zavřít ×</button>
+      </div>
+
+      <div class="service-detail" id="detail-modelaz" hidden>
+        <h3>Modeláž nehtů</h3>
+        <p>Pevná a odolná aplikace na přírodní nehty s lehkým prodloužením. Doporučuji na nehty slabé a lámavé. Na pravidelné doplnění se chodí cca po 3–4 týdnech. Cena od 1 200 Kč podle délky trvání a náročnosti (zahrnuje manikúru a výživu). Doplnění gelových nehtů od 900 Kč dle délky nehtů a náročnosti.</p>
+        <button class="service-close" type="button">Zavřít ×</button>
+      </div>
+
+    </div>
+
+    <!-- DRUHÁ ŘADA -->
+
+    <div class="services-row">
+
+      <article class="service-card" style="--service-bg: url('shine.webp');">
         <h3>P-Shine manikúra</h3>
+        <p>Japonská manikúra pro výživu, regeneraci a přirozený lesk nehtů.</p>
+        <div class="service-price">750 Kč</div>
+        <div class="service-duration">60 minut</div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-shine">
+          Více o službě
+        </button>
+      </article>
 
-
-<p>
-  Japonská manikúra je péče, výživa, regenerace a nejen úprava zaměřená na vyhlazení a zdravý lesk. Využívá čistě přírodní složky, jako jsou včelí vosk, jojobový a bambucký olej, výtažky z mořských řas a oxid křemičitý, které se zaleští přímo do povrchu nehtu a vytvoří ochranný film. Je ideální pro toho, kdo má matné, zažloutlé nehty, kdo touží po přirozeně krásných a zdravě vypadajících nehtech. Tvoje nehty budou krásně lesklé jako sklo, odolné a hladké a budou zdravě růst. Po několika návštěvách uvidíš viditelnou změnu. Aplikovat ideálně 1× za 2–3 týdny. Zahrnuje úpravu kutikuly. 60 minut / 750 Kč.
-</p>
-
-      </div>
-    </article>
-
-    <article class="service-card">
-      <div class="service-image">
-  <img src="cnd.webp" alt="Shellac CND – úprava nehtů" loading="lazy">
-</div>
-      <div class="service-content">
+      <article class="service-card" style="--service-bg: url('cnd.webp');">
         <h3>Shellac CND</h3>
+        <p>Originální systém kombinující výhody klasického laku a gelu.</p>
+        <div class="service-price">750 Kč</div>
+        <div class="service-duration">60 minut</div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-shellac">
+          Více o službě
+        </button>
+      </article>
 
+      <article class="service-card" style="--service-bg: url('ibx.webp');">
+        <h3>IBX systém</h3>
+        <p>Vnitřní obnova a regenerace přírodních nehtů s dlouhodobým efektem.</p>
+        <div class="service-price"></div>
+        <div class="service-duration"></div>
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="detail-ibx">
+          Více o službě
+        </button>
+      </article>
 
-<p>
-  Originální systém CND Shellac je lak, který kombinuje výhody klasického laku a gelu. K jeho vytvrzení se používá LED lampa.
-  Vaše nehty tak vydrží bez poškození krásně nalakované a lesklé, což vám zajistí nošení po dobu dvou až tří týdnů. Díky šetrnému složení odstraňovače nedojde k sebemenšímu oslabení nehtů. Zahrnuje manikúru. 60 minut / 750 Kč (sundání aplikace 100 Kč).
-</p>
+      <!-- DETAILY DRUHÉ ŘADY -->
 
+      <div class="service-detail" id="detail-shine" hidden>
+        <h3>P-Shine manikúra</h3>
+        <p>Japonská manikúra je péče, výživa, regenerace a nejen úprava zaměřená na vyhlazení a zdravý lesk. Využívá čistě přírodní složky, jako jsou včelí vosk, jojobový a bambucký olej, výtažky z mořských řas a oxid křemičitý, které se zaleští přímo do povrchu nehtu a vytvoří ochranný film. Je ideální pro toho, kdo má matné, zažloutlé nehty, kdo touží po přirozeně krásných a zdravě vypadajících nehtech. Tvoje nehty budou krásně lesklé jako sklo, odolné a hladké a budou zdravě růst. Po několika návštěvách uvidíš viditelnou změnu. Aplikovat ideálně 1× za 2–3 týdny. Zahrnuje úpravu kutikuly. 60 minut / 750 Kč.</p>
+        <button class="service-close" type="button">Zavřít ×</button>
       </div>
-    </article>
 
+      <div class="service-detail" id="detail-shellac" hidden>
+        <h3>Shellac CND</h3>
+        <p>Originální systém CND Shellac je lak, který kombinuje výhody klasického laku a gelu. K jeho vytvrzení se používá LED lampa. Vaše nehty tak vydrží bez poškození krásně nalakované a lesklé, což vám zajistí nošení po dobu dvou až tří týdnů. Díky šetrnému složení odstraňovače nedojde k sebemenšímu oslabení nehtů. Zahrnuje manikúru. 60 minut / 750 Kč (sundání aplikace 100 Kč).</p>
+        <button class="service-close" type="button">Zavřít ×</button>
+      </div>
 
-<article class="service-card">
-  <div class="service-image">
-  <img src="ibx.webp" alt="IBX systém – regenerace a zpevnění nehtů" loading="lazy">
-</div>
+      <div class="service-detail" id="detail-ibx" hidden>
+        <h3>IBX systém</h3>
+        <p>Vnitřní obnova přírodních nehtů s dlouhodobým efektem. Jsou chvíle, kdy nehet potřebuje víc než jen povrchové zpevnění. IBX™ pracuje uvnitř nehtové ploténky a postupně ji obnovuje tak, aby působila zdravě, pevně a přirozeně už na první pohled. Materiál proniká do struktury nehtu, vyrovnává drobné trhliny a stabilizuje oslabená místa bez vytváření povrchové vrstvy. Je ideální pro oslabené, třepící se nebo poškozené nehty.</p>
+        <button class="service-close" type="button">Zavřít ×</button>
+      </div>
 
-  <div class="service-content">
-    <h3>IBX systém</h3>
-    <p>
-  Vnitřní obnova přírodních nehtů s dlouhodobým efektem.
-  Jsou chvíle, kdy nehet potřebuje víc než jen povrchové zpevnění. IBX™ pracuje uvnitř nehtové ploténky a postupně ji obnovuje tak, aby působila zdravě, pevně a přirozeně už na první pohled.
-  Materiál proniká do struktury nehtu, vyrovnává drobné trhliny a stabilizuje oslabená místa bez vytváření povrchové vrstvy.
-  Je ideální pro oslabené, třepící se nebo poškozené nehty.
-</p>
-  </div>
-</article>
-
+    </div>
 
   </div>
 
@@ -2259,6 +2380,63 @@ if ("IntersectionObserver" in window) {
     element.classList.add("visible");
   });
 }
+
+    /* =========================
+   ROZBALOVACÍ DETAILY SLUŽEB
+========================= */
+
+const serviceButtons = document.querySelectorAll(".service-toggle");
+const serviceDetails = document.querySelectorAll(".service-detail");
+const serviceCloseButtons = document.querySelectorAll(".service-close");
+
+function closeServiceDetails() {
+  serviceDetails.forEach(detail => {
+    detail.hidden = true;
+  });
+
+  serviceButtons.forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "Více o službě";
+    button.closest(".service-card").classList.remove("is-active");
+  });
+}
+
+serviceButtons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    const detail = document.getElementById(
+      button.getAttribute("aria-controls")
+    );
+
+    const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+    closeServiceDetails();
+
+    if (!wasOpen) {
+      detail.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      button.textContent = "Zavřít popis";
+      button.closest(".service-card").classList.add("is-active");
+    }
+
+  });
+});
+
+serviceCloseButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const detail = button.closest(".service-detail");
+
+    const opener = document.querySelector(
+      `.service-toggle[aria-controls="${detail.id}"]`
+    );
+
+    closeServiceDetails();
+
+    if (opener) {
+      opener.focus({ preventScroll: true });
+    }
+  });
+});
 
   </script>
 
