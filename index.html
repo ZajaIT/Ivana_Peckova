@@ -698,75 +698,92 @@
 .studio-layout {
   max-width: 1050px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 280px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 45px;
+  gap: 30px;
 }
 
 .studio-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 40px;
 }
 
 .studio-info-item {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
 }
 
 .studio-info-icon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f6dce4;
-  color: #65132f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 25px;
+  color: #a75b70;
+}
+
+.studio-info-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .studio-info-item h3 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  font-weight: 500;
-  color: #65132f;
+  font-size: 22px;
+  font-weight: 400;
+  color: #171717;
 }
 
 .studio-info-item p {
   margin: 0;
   font-family: 'Montserrat', Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
-  color: #111;
+  line-height: 1.7;
+  color: #171717;
 }
 
 .studio-note {
-  margin: 0 0 0 66px;
+  margin: 5px 0 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 23px;
   font-style: italic;
-  color: #8f3e59;
+  color: #a75b70;
 }
 
-.studio-photo {
-  width: 280px;
-  height: 280px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px rgba(86, 15, 40, 0.08);
+.studio-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 15px 25px;
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.studio-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-  filter: brightness(0.78) contrast(1.28) saturate(1.25) sepia(0.12);
+.studio-map-btn:hover {
+  background: transparent;
+  color: #171717;
 }
 
 
@@ -2085,15 +2102,22 @@
 
 <section class="studio" id="studio">
 
- <h2 class="services-title">Moje studio</h2>
-<p class="section-subtitle">Místo pro váš odpočinek</p>
+  <h2 class="services-title">Moje studio</h2>
+  <p class="section-subtitle">Místo pro váš odpočinek</p>
 
   <div class="studio-layout">
 
     <div class="studio-info">
 
       <div class="studio-info-item">
-        <div class="studio-info-icon">S</div>
+
+        <div class="studio-info-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+
         <div>
           <h3>Kde studio najdete</h3>
           <p>
@@ -2101,10 +2125,20 @@
             prostorách domu Trávník 31 v Přerově.
           </p>
         </div>
+
       </div>
 
       <div class="studio-info-item">
-        <div class="studio-info-icon">➜</div>
+
+        <div class="studio-info-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/>
+            <path d="M6 3l8 3v15"/>
+            <path d="M11 12v2"/>
+          </svg>
+        </div>
+
         <div>
           <h3>Jak se dostanete dovnitř</h3>
           <p>
@@ -2113,10 +2147,18 @@
             třídě 17. listopadu.
           </p>
         </div>
+
       </div>
 
       <div class="studio-info-item">
-        <div class="studio-info-icon">P</div>
+
+        <div class="studio-info-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18"/>
+            <path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>
+          </svg>
+        </div>
+
         <div>
           <h3>Parkování</h3>
           <p>
@@ -2124,19 +2166,19 @@
             17. listopadu u zdravotního střediska.
           </p>
         </div>
+
       </div>
 
-      <p class="studio-note">Volejte, navedu vás.</p>
-
     </div>
 
-    <div class="studio-photo">
-      <img
-        src="interier2.webp"
-        alt="Interiér nehtového studia Ivany Pěčkové v Přerově"
-        loading="lazy"
-      >
-    </div>
+    <p class="studio-note">Volejte, navedu vás.</p>
+
+    <a class="studio-map-btn"
+       href="https://www.google.com/maps/search/?api=1&amp;query=Trávník+31+Přerov"
+       target="_blank"
+       rel="noopener noreferrer">
+      Zobrazit na mapě
+    </a>
 
   </div>
 
@@ -2329,7 +2371,7 @@ const revealSelectors = [
   ".about-quote",
   ".studio-info-item",
   ".studio-note",
-  ".studio-photo",
+  ".studio-map-btn",
   ".footer-column"
 ];
 
